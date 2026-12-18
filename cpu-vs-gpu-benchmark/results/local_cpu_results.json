@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "1.0",
+  "environment_label": "local_cpu",
+  "timestamp_utc": "2026-12-18T17:26:03+00:00",
+  "device_used": "cpu",
+  "benchmark_config": {
+    "seed": 42,
+    "matmul": {
+      "matrix_size": 4096,
+      "repeats": 10,
+      "warmup_iterations": 2,
+      "dtype": "float32"
+    },
+    "nn_training": {
+      "n_samples": 20000,
+      "n_features": 128,
+      "hidden_sizes": [
+        256,
+        256
+      ],
+      "n_classes": 2,
+      "batch_size": 512,
+      "epochs": 5,
+      "learning_rate": 0.001,
+      "optimizer": "Adam",
+      "loss": "CrossEntropyLoss",
+      "label_noise_std": 0.5,
+      "n_timed_runs": 3,
+      "warmup_steps": 10
+    }
+  },
+  "benchmark_config_sha256": "42a1adfbed2be38273f88a4e2f72dc0ac8ac3f028f92fea9aeeefeef91105ff7",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz",
+    "cpu_physical_cores": 4,
+    "cpu_logical_cores": 8,
+    "torch_num_threads": 4,
+    "ram_total_gb": 31.78,
+    "ram_available_gb": 13.09,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.5",
+    "torch_version": "2.10.0+cpu",
+    "cuda_version_torch": null,
+    "gpu": null
+  },
+  "matmul": {
+    "matrix_size": 4096,
+    "repeats": 10,
+    "total_time_s": 10.972880300018005,
+    "mean_iteration_time_s": 1.0972793400054797,
+    "std_iteration_time_s": 0.10312214263062781,
+    "min_iteration_time_s": 0.8333959000301547,
+    "per_iteration_times_s": [
+      0.8333959000301547,
+      1.1220130000147037,
+      1.1306775000412017,
+      1.0494490999844857,
+      1.0908497999771498,
+      1.130728599964641,
+      1.1662396999890916,
+      1.225288100016769,
+      1.182618500024546,
+      1.0415332000120543
+    ],
+    "gflops_mean": 125.25429802707636,
+    "peak_gpu_memory_mb": null,
+    "resources": {
+      "cpu_utilization_percent_mean": 87.56744186046511,
+      "cpu_utilization_percent_max": 100.0,
+      "process_ram_peak_mb": 506.32421875,
+      "system_ram_available_min_gb": 12.796661376953125,
+      "gpu_utilization_percent_mean": null,
+      "gpu_utilization_percent_max": null,
+      "n_samples": 43
+    }
+  },
+  "nn_training": {
+    "dataset_checksum": {
+      "x_sum": -847.7259906394221,
+      "x_abs_mean": 0.797623336315155,
+      "y_mean": 0.4973999857902527
+    },
+    "data_transfer_to_device_time_s": 1.810002140700817e-05,
+    "train_time_s": 1.098343566680948,
+    "train_time_std_s": 0.04651371056679096,
+    "train_time_runs_s": [
+      1.073612900043372,
+      1.0579207999981008,
+      1.163497000001371
+    ],
+    "epoch_times_s": [
+      0.2276449999966038,
+      0.21035726667226604,
+      0.20035046666938192,
+      0.20602683332981542,
+      0.2539197666531739
+    ],
+    "throughput_samples_per_s": 91046.19267920605,
+    "loss_per_epoch": [
+      0.472834130859375,
+      0.3386463134765625,
+      0.3181514404296875,
+      0.2982127685546875,
+      0.2718375
+    ],
+    "final_training_loss": 0.2718375,
+    "final_accuracy": 0.8986499905586243,
+    "peak_gpu_memory_mb": null,
+    "resources": {
+      "cpu_utilization_percent_mean": 68.83571428571427,
+      "cpu_utilization_percent_max": 83.9,
+      "process_ram_peak_mb": 375.46875,
+      "system_ram_available_min_gb": 13.013561248779297,
+      "gpu_utilization_percent_mean": null,
+      "gpu_utilization_percent_max": null,
+      "n_samples": 14
+    }
+  },
+  "total_processing_time_s": 20.477520300017204,
+  "cost": {
+    "usage_type": "local_electricity",
+    "currency": "EUR",
+    "actual_charge": {
+      "amount": null,
+      "note": "Electricity is not metered per run; see your utility bill."
+    },
+    "estimated_cost": {
+      "amount": null,
+      "energy_kwh": null,
+      "basis": "not estimated: power draw and/or tariff not provided"
+    },
+    "assumptions": {
+      "power_watts": null,
+      "tariff_per_kwh": null,
+      "billed_seconds": 20.477520300017204
+    }
+  },
+  "notes": "GPU intentionally hidden (CUDA_VISIBLE_DEVICES=''); CPU baseline.",
+  "unavailable_metrics": {
+    "hardware.cuda_version_torch": "unavailable (not measurable, not applicable, or not provided)",
+    "hardware.gpu": "unavailable (not measurable, not applicable, or not provided)",
+    "matmul.peak_gpu_memory_mb": "unavailable (not measurable, not applicable, or not provided)",
+    "matmul.resources.gpu_utilization_percent_mean": "unavailable (not measurable, not applicable, or not provided)",
+    "matmul.resources.gpu_utilization_percent_max": "unavailable (not measurable, not applicable, or not provided)",
+    "nn_training.peak_gpu_memory_mb": "unavailable (not measurable, not applicable, or not provided)",
+    "nn_training.resources.gpu_utilization_percent_mean": "unavailable (not measurable, not applicable, or not provided)",
+    "nn_training.resources.gpu_utilization_percent_max": "unavailable (not measurable, not applicable, or not provided)",
+    "cost.actual_charge.amount": "unavailable (not measurable, not applicable, or not provided)",
+    "cost.estimated_cost.amount": "unavailable (not measurable, not applicable, or not provided)",
+    "cost.estimated_cost.energy_kwh": "unavailable (not measurable, not applicable, or not provided)",
+    "cost.assumptions.power_watts": "unavailable (not measurable, not applicable, or not provided)",
+    "cost.assumptions.tariff_per_kwh": "unavailable (not measurable, not applicable, or not provided)"
+  }
+}

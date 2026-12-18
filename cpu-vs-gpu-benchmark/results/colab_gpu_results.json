@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "1.0",
+  "environment_label": "colab_gpu",
+  "timestamp_utc": "2026-12-18T17:28:05+00:00",
+  "device_used": "cuda",
+  "benchmark_config": {
+    "seed": 42,
+    "matmul": {
+      "matrix_size": 4096,
+      "repeats": 10,
+      "warmup_iterations": 2,
+      "dtype": "float32"
+    },
+    "nn_training": {
+      "n_samples": 20000,
+      "n_features": 128,
+      "hidden_sizes": [
+        256,
+        256
+      ],
+      "n_classes": 2,
+      "batch_size": 512,
+      "epochs": 5,
+      "learning_rate": 0.001,
+      "optimizer": "Adam",
+      "loss": "CrossEntropyLoss",
+      "label_noise_std": 0.5,
+      "n_timed_runs": 3,
+      "warmup_steps": 10
+    }
+  },
+  "benchmark_config_sha256": "42a1adfbed2be38273f88a4e2f72dc0ac8ac3f028f92fea9aeeefeef91105ff7",
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_physical_cores": 1,
+    "cpu_logical_cores": 2,
+    "torch_num_threads": 1,
+    "ram_total_gb": 12.67,
+    "ram_available_gb": 11.1,
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version_torch": "13.0",
+    "gpu": {
+      "name": "Tesla T4",
+      "vram_total_gb": 14.56,
+      "compute_capability": "7.5",
+      "driver_version": "580.82.07"
+    }
+  },
+  "matmul": {
+    "matrix_size": 4096,
+    "repeats": 10,
+    "total_time_s": 0.3939750609999919,
+    "mean_iteration_time_s": 0.03933267830000205,
+    "std_iteration_time_s": 0.005911464224987327,
+    "min_iteration_time_s": 0.032885547000006454,
+    "per_iteration_times_s": [
+      0.04765034799999057,
+      0.04763554299998418,
+      0.04762282300001175,
+      0.04231929899998477,
+      0.032885547000006454,
+      0.03508080700001415,
+      0.03513143200001423,
+      0.03476330000000871,
+      0.03512459600000284,
+      0.03511308800000279
+    ],
+    "gflops_mean": 3494.268872913057,
+    "peak_gpu_memory_mb": 264.125,
+    "resources": {
+      "cpu_utilization_percent_mean": 54.3,
+      "cpu_utilization_percent_max": 58.6,
+      "process_ram_peak_mb": 687.0,
+      "system_ram_available_min_gb": 10.950366973876953,
+      "gpu_utilization_percent_mean": 99.0,
+      "gpu_utilization_percent_max": 99.0,
+      "n_samples": 2
+    }
+  },
+  "nn_training": {
+    "dataset_checksum": {
+      "x_sum": -847.7259812724125,
+      "x_abs_mean": 0.7976234555244446,
+      "y_mean": 0.4973999857902527
+    },
+    "data_transfer_to_device_time_s": 0.0025794260000111535,
+    "train_time_s": 0.416400471666672,
+    "train_time_std_s": 0.05209189738849308,
+    "train_time_runs_s": [
+      0.4900417199999936,
+      0.37782668799999897,
+      0.38133300700002337
+    ],
+    "epoch_times_s": [
+      0.1028276779999923,
+      0.0738037439999933,
+      0.09030416166666555,
+      0.07532257766665869,
+      0.07296916633333694
+    ],
+    "throughput_samples_per_s": 240153.42633917538,
+    "loss_per_epoch": [
+      0.472834130859375,
+      0.338646435546875,
+      0.3181502685546875,
+      0.298217724609375,
+      0.271803369140625
+    ],
+    "final_training_loss": 0.271803369140625,
+    "final_accuracy": 0.8988999724388123,
+    "peak_gpu_memory_mb": 66.91845703125,
+    "resources": {
+      "cpu_utilization_percent_mean": 97.82000000000001,
+      "cpu_utilization_percent_max": 100.0,
+      "process_ram_peak_mb": 1207.7265625,
+      "system_ram_available_min_gb": 10.50787353515625,
+      "gpu_utilization_percent_mean": 35.8,
+      "gpu_utilization_percent_max": 42.0,
+      "n_samples": 5
+    }
+  },
+  "total_processing_time_s": 9.033623230000018,
+  "cost": {
+    "usage_type": "free",
+    "currency": "USD",
+    "actual_charge": {
+      "amount": 0.0,
+      "note": "Free Colab usage: no charge."
+    },
+    "estimated_cost": {
+      "amount": null,
+      "basis": "not estimated: hourly price not provided"
+    },
+    "assumptions": {
+      "colab_plan": "free",
+      "gpu_hourly_price": null,
+      "billed_seconds": 9.033623230000018
+    }
+  },
+  "gpu_available": true,
+  "running_in_colab": true,
+  "notes": "",
+  "unavailable_metrics": {
+    "cost.estimated_cost.amount": "unavailable (not measurable, not applicable, or not provided)",
+    "cost.assumptions.gpu_hourly_price": "unavailable (not measurable, not applicable, or not provided)"
+  }
+}
